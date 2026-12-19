@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Textrofy Studio — Free Online Quiz, Promo & Reels Video Maker</title>
+  <meta name="description" content="Create studio-grade 9:16 Reels, 16:9 YouTube Promos, Quiz & Story videos online for free with Textrofy Studio. Sync AI voiceover, SRT subtitles, photos, music & custom watermarks.">
+  <link rel="canonical" href="https://studio.textrofy.info/">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container">
+    <div data-ad-slot="headerBanner" class="ad-slot"></div>
+
+    <section class="hero-banner">
+      <h1 data-i18n="hero_title">Create Pro <span>Quiz, Promo & Story Videos</span> in Minutes</h1>
+      <p data-i18n="hero_sub">Free browser-based motion graphics studio by Textrofy. Upload just audio, text, SRT, or photos — export crisp 9:16 Reels, 16:9 YouTube & 1:1 videos with zero watermarks.</p>
+
+      <div class="guide-bar">
+        <a class="guide-pill" href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener" data-i18n="g_voice">🎙️ Get Free AI Voice (AI Studio)</a>
+        <a class="guide-pill" href="https://studio.youtube.com/" target="_blank" rel="noopener" data-i18n="g_bgm">🎵 Free No-Copyright Music</a>
+        <a class="guide-pill" href="https://www.pexels.com/" target="_blank" rel="noopener" data-i18n="g_img">🖼️ Free Safe Images</a>
+        <a class="guide-pill" href="guides.html" data-i18n="g_guide">📖 How to Make & Earn</a>
+      </div>
+    </section>
+
+    <div data-ad-slot="aboveStudio" class="ad-slot"></div>
+
+    <section class="studio-grid">
+      <!-- LEFT: CONTROLS -->
+      <div class="card-3d">
+        <div class="preset-row">
+          <button type="button" class="preset-btn" id="presetQuiz">🎯 Load Quiz Sample</button>
+          <button type="button" class="preset-btn" id="presetPromo">🚀 Load Promo Sample</button>
+          <button type="button" class="preset-btn" id="presetStory">📖 Load Story Sample</button>
+          <button type="button" class="preset-btn" id="presetPodcast">🎙️ Load Podcast Sample</button>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="secContent" data-i18n="tab_content">1. Mode & Text</button>
+          <button type="button" class="tab-btn" data-tab="secMedia" data-i18n="tab_media">2. Photos & Theme</button>
+          <button type="button" class="tab-btn" data-tab="secAudio" data-i18n="tab_audio">3. Audio & SRT</button>
+          <button type="button" class="tab-btn" data-tab="secBrand" data-i18n="tab_brand">4. Watermark & Size</button>
+        </div>
+
+        <!-- TAB 1: MODE & TEXT -->
+        <div id="secContent" class="form-section active">
+          <div class="two-col">
+            <div>
+              <label>Video Style Mode</label>
+              <select id="videoMode">
+                <option value="quiz">🎯 Quiz & Trivia (Timer + Reveal)</option>
+                <option value="promo">🚀 Promo / Product / Marketing</option>
+                <option value="story">📖 Story / Facts / News</option>
+                <option value="visualizer">🎙️ Podcast / Audio Visualizer</option>
+              </select>
+            </div>
+            <div>
+              <label>Brand / Channel Name</label>
+              <input type="text" id="brandTitle" value="TEXTROFY STUDIO">
+            </div>
+          </div>
+
+          <label>Opening Hook Headline</label>
+          <input type="text" id="hookText" placeholder="e.g. ONLY TRUE FANS GET 7/7! 😱">
+
+          <label>Main Question / Headline / Topic</label>
+          <textarea id="qText" rows="2"></textarea>
+
+          <div class="two-col">
+            <div><label>Option A / Point 1</label><input type="text" id="optA"></div>
+            <div><label>Option B / Point 2</label><input type="text" id="optB"></div>
+            <div><label>Option C / Point 3</label><input type="text" id="optC"></div>
+            <div><label>Option D / Point 4</label><input type="text" id="optD"></div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label>Correct Answer (Quiz Mode)</label>
+              <select id="ansOpt"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+            </div>
+            <div>
+              <label>Closing CTA Text</label>
+              <input type="text" id="ctaText" value="LINK IN BIO & PINNED COMMENT!">
+            </div>
+          </div>
+
+          <label>Scene 3 Highlight Badges (1 per line, max 3)</label>
+          <textarea id="teaserLines" rows="3"></textarea>
+        </div>
+
+        <!-- TAB 2: PHOTOS & THEME -->
+        <div id="secMedia" class="form-section">
+          <div class="two-col">
+            <div>
+              <label>Studio Motion Theme</label>
+              <select id="videoTheme">
+                <option value="cosmic">🌌 Cosmic Purple & Gold</option>
+                <option value="cyber">⚡ Cyber Neon Cyan</option>
+                <option value="luxury">👑 Royal Obsidian Gold</option>
+                <option value="emerald">💎 Emerald Action Grid</option>
+                <option value="clean">☀️ Minimal Clean Light</option>
+              </select>
+            </div>
+            <div>
+              <label>Brand Logo (Optional)</label>
+              <input type="file" id="logoInput" accept="image/*">
+            </div>
+          </div>
+
+          <label style="color:var(--accent);">Optional Per-Scene Photos (Auto 3D Zoom & Pan Motion)</label>
+          <div class="two-col">
+            <div><label>Scene 1 Photo (Hook)</label><input type="file" id="scenePhoto1" accept="image/*"></div>
+            <div><label>Scene 2 Photo (Main)</label><input type="file" id="scenePhoto2" accept="image/*"></div>
+            <div><label>Scene 3 Photo (Reveal/Highlights)</label><input type="file" id="scenePhoto3" accept="image/*"></div>
+            <div><label>Scene 4 Photo (Closing CTA)</label><input type="file" id="scenePhoto4" accept="image/*"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: AUDIO & SRT -->
+        <div id="secAudio" class="form-section">
+          <div class="two-col">
+            <div>
+              <label>Voiceover Audio (.wav / .mp3 — Optional)</label>
+              <input type="file" id="voiceInput" accept="audio/*">
+              <label>Voice Volume (<span id="vVolLbl">100</span>%)</label>
+              <input type="range" id="voiceVol" min="0" max="150" value="100" oninput="vVolLbl.textContent=this.value">
+            </div>
+            <div>
+              <label>Background Music (.mp3 — Optional)</label>
+              <input type="file" id="bgmInput" accept="audio/*">
+              <label>Music Volume (<span id="bVolLbl">15</span>%)</label>
+              <input type="range" id="bgmVol" min="0" max="60" value="15" oninput="bVolLbl.textContent=this.value">
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:8px;">
+            <label><input type="checkbox" id="sfxToggle" checked> Enable Studio SFX (Whoosh, Tick, Ding)</label>
+            <label><input type="checkbox" id="waveToggle" checked> Show Live Audio Waveform</label>
+          </div>
+
+          <div class="inline-helper" style="margin-top:10px;">
+            <label style="margin:0;">SRT Subtitles (.srt file or paste below)</label>
+            <button type="button" class="mini-link" id="autoSrtBtn">⚡ Auto-Generate SRT from Text</button>
+          </div>
+          <input type="file" id="srtInput" accept=".srt,.txt" style="margin:6px 0;">
+          <textarea id="srtText" rows="5" placeholder="Paste .srt subtitles here or click Auto-Generate SRT..."></textarea>
+
+          <div class="two-col">
+            <div><label><input type="checkbox" id="showSub" checked> Show Subtitles on Video</label></div>
+            <div>
+              <label>Subtitle Position</label>
+              <select id="subPos"><option value="bottom">Bottom Safe Zone</option><option value="mid">Middle Lower</option><option value="top">Upper Zone</option></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: WATERMARK & SIZE -->
+        <div id="secBrand" class="form-section">
+          <div class="two-col">
+            <div>
+              <label>Video Aspect Ratio</label>
+              <select id="aspectRatio">
+                <option value="9:16">9:16 Vertical (Reels / Shorts)</option>
+                <option value="16:9">16:9 Landscape (YouTube / Web)</option>
+                <option value="1:1">1:1 Square (Instagram / X)</option>
+              </select>
+            </div>
+            <div>
+              <label>Duration (if no voiceover uploaded, sec)</label>
+              <input type="number" id="durationSec" value="20" min="5" max="180">
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label>Moving Anti-Theft Watermark (Leave blank for none)</label>
+              <input type="text" id="wmText" placeholder="e.g. @TextrofyOfficial">
+            </div>
+            <div>
+              <label>Watermark Subtlety (<span id="wmOpLbl">12</span>% Opacity)</label>
+              <input type="range" id="wmOpacity" min="5" max="35" value="12" oninput="wmOpLbl.textContent=this.value">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PREVIEW & EXPORT -->
+      <div class="card-3d preview-sticky">
+        <div class="canvas-box">
+          <canvas id="cv" width="1080" height="1920"></canvas>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-play" id="playBtn" data-i18n="btn_play">▶ Preview</button>
+          <button type="button" class="btn-primary" id="recBtn" data-i18n="btn_rec">⬇ Render & Download</button>
+          <button type="button" class="btn-stop" id="stopBtn" disabled data-i18n="btn_stop">⏹ Stop</button>
+        </div>
+        <div class="status-bar" id="statusMsg">Ready! Pick a sample or add your text/audio and press Preview.</div>
+        <div data-ad-slot="belowPreview" class="ad-slot"></div>
+      </div>
+    </section>
+
+    <div data-sponsor-slot class="sponsor-grid"></div>
+    <div data-ad-slot="inArticle" class="ad-slot"></div>
+
+    <!-- RICH ORIGINAL SEO & VALUE SECTION (FOR ADSENSE APPROVAL) -->
+    <section class="content-section card-3d">
+      <h2 data-i18n="seo_title" style="margin-top:0;">Why Creators Use Textrofy Studio</h2>
+
+      <div data-lang-block="en">
+        <p><strong>Textrofy Studio</strong> (<code>studio.textrofy.info</code>), created and developed by <strong>Jeetu Maurya</strong>, is a free browser-based video creation workspace designed for quiz publishers, social media creators, educators, and marketers. Instead of struggling with heavy desktop software or paid subscription watermarks, anyone can turn a simple script, voiceover, or set of images into an animated vertical Reel, YouTube Short, or 16:9 widescreen promo directly inside their browser.</p>
+        <div class="content-grid">
+          <div class="card-3d"><h3>🎯 Multi-Format Creation</h3><p>Switch instantly between interactive Quiz Challenges, Product Promos, Storytelling Reels with Ken Burns photo motion, and Audio Spectrum Podcast highlights.</p></div>
+          <div class="card-3d"><h3>🎙️ Audio + SRT Precision</h3><p>Mix your AI voiceover with background music, auto-generate SRT timestamps from plain text, and sync crisp subtitles safely inside 9:16, 16:9, or 1:1 frames.</p></div>
+          <div class="card-3d"><h3>🛡️ Creator Protection</h3><p>Add an optional low-opacity moving ghost watermark so your original videos stay clean, viewer-friendly, and protected against unauthorized re-uploads.</p></div>
+        </div>
+        <h3 style="margin-top:22px;">Frequently Asked Questions</h3>
+        <div class="faq-item"><h3>Do I have to upload every file to create a video?</h3><p>No. You can generate a video using only text, only audio, or a full combination of voiceover, SRT subtitles, background music, brand logo, and per-scene images.</p></div>
+        <div class="faq-item"><h3>Are my audio files or photos uploaded to a server?</h3><p>No. All rendering runs 100% locally in your web browser using HTML5 Canvas and Web Audio, keeping your media fast and private.</p></div>
+        <div class="faq-item"><h3>Can I use exported videos for YouTube, Instagram, and monetization?</h3><p>Yes, as long as you use original scripts, licensed or royalty-free music, and copyright-safe images. Read our <a href="guides.html">Creator Guides</a> for safe growth practices.</p></div>
+      </div>
+
+      <div data-lang-block="hi" style="display:none;">
+        <p><strong>Textrofy Studio</strong> (<code>studio.textrofy.info</code>), जिसे <strong>Jeetu Maurya</strong> ने क्रिएट और डेवलप किया है, एक फ्री ऑनलाइन मोशन-ग्राफिक्स वीडियो स्टूडियो है। यह खासतौर पर क्विज़ क्रिएटर्स, सोशल मीडिया पेज ओनर्स, टीचर्स और डिजिटल मार्केटर्स के लिए बनाया गया है ताकि बिना किसी भारी सॉफ्टवेयर या वॉटरमार्क के 9:16 Reels, YouTube Shorts और 16:9 वीडियो बनाए जा सकें।</p>
+        <div class="content-grid">
+          <div class="card-3d"><h3>🎯 4 वीडियो मोड</h3><p>Quiz Challenge, Product Promo, Story/Facts (फोटो ज़ूम मोशन के साथ) और Podcast ऑडियो विज़ुअलाइज़र में से कोई भी स्टाइल चुनें।</p></div>
+          <div class="card-3d"><h3>🎙️ वॉइस + म्यूजिक व SRT सिंक</h3><p>अपनी AI वॉइस के साथ बैकग्राउंड म्यूजिक मिक्स करें, एक क्लिक में Auto-SRT बनाएं और साफ सबटाइटल्स जोड़ें।</p></div>
+          <div class="card-3d"><h3>🛡️ एंटी-थेफ्ट वॉटरमार्क</h3><p>अपना हल्का मूविंग वॉटरमार्क जोड़ें ताकि आपका कंटेंट सुरक्षित रहे और व्यूअर्स को भी साफ दिखे।</p></div>
+        </div>
+        <h3 style="margin-top:22px;">अक्सर पूछे जाने वाले सवाल (FAQ)</h3>
+        <div class="faq-item"><h3>क्या वीडियो बनाने के लिए सारी फाइलें डालना ज़रूरी है?</h3><p>नहीं! आप सिर्फ टेक्स्ट, सिर्फ ऑडियो, या फोटो और SRT के साथ — अपनी मर्ज़ी से कुछ ही चीज़ें डालकर भी वीडियो बना सकते हैं।</p></div>
+        <div class="faq-item"><h3>क्या मेरी फाइलें किसी सर्वर पर जाती हैं?</h3><p>नहीं, पूरा वीडियो आपके ब्राउज़र के अंदर ही रेंडर होता है जिससे आपकी प्राइवेसी पूरी तरह सुरक्षित रहती है।</p></div>
+      </div>
+    </section>
+
+    <div data-ad-slot="footerBanner" class="ad-slot"></div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="i18n.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
