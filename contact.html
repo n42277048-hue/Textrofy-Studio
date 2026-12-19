@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Textrofy Studio</title>
+  <meta name="description" content="Contact Textrofy Studio support team and developer Jeetu Maurya at textrofysupport@gmail.com.">
+  <link rel="canonical" href="https://studio.textrofy.info/contact.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <main class="container">
+    <section class="hero-banner">
+      <div data-lang-block="en">
+        <h1>Contact <span>Textrofy Studio</span></h1>
+        <p>Have questions, bug reports, business inquiries, or feature ideas? We would love to hear from you.</p>
+      </div>
+      <div data-lang-block="hi" style="display:none;">
+        <h1><span>Textrofy Studio</span> से संपर्क करें</h1>
+        <p>कोई सवाल, सुझाव, बग रिपोर्ट या बिज़नेस पूछताछ हो तो हमें ज़रूर लिखें।</p>
+      </div>
+    </section>
+
+    <section class="studio-grid">
+      <div class="card-3d">
+        <h2 style="margin-top:0;">Direct Support Details</h2>
+        <p><strong>Creator &amp; Developer:</strong> Jeetu Maurya</p>
+        <p><strong>Brand:</strong> Textrofy Studio (<code>studio.textrofy.info</code>)</p>
+        <p><strong>Support Email:</strong> <a href="mailto:textrofysupport@gmail.com">textrofysupport@gmail.com</a></p>
+        <p style="color:var(--muted);font-size:13.5px;">We usually respond within 24–48 business hours.</p>
+      </div>
+
+      <div class="card-3d">
+        <h2 style="margin-top:0;">Send a Message</h2>
+        <form id="contactForm">
+          <label>Your Name</label>
+          <input type="text" id="cName" required placeholder="Enter your name">
+          <label>Your Email</label>
+          <input type="email" id="cEmail" required placeholder="you@example.com">
+          <label>Message</label>
+          <textarea id="cMsg" rows="4" required placeholder="How can we help you?"></textarea>
+          <button type="submit" class="btn-primary" style="margin-top:12px;width:100%;">Send via Email App</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <script src="i18n.js"></script>
+  <script>
+    document.getElementById("contactForm").onsubmit = function (e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("cName").value);
+      const email = encodeURIComponent(document.getElementById("cEmail").value);
+      const msg = encodeURIComponent(document.getElementById("cMsg").value);
+      location.href = `mailto:textrofysupport@gmail.com?subject=Textrofy%20Studio%20Support%20from%20${name}&body=From:%20${name}%20(${email})%0A%0A${msg}`;
+    };
+  </script>
+</body>
+</html>
