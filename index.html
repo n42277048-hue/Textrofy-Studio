@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Textrofy Studio — Pro AI Motion Video Maker</title>
-  <meta name="description" content="Free browser-based motion graphics & AI scene video studio by Textrofy (studio.textrofy.info). Export 480p, 720p HD & 1080p Full HD videos for Reels, YouTube & Promos.">
+  <title>Textrofy Studio — Free MP3 to Video & AI Motion Maker</title>
+  <meta name="description" content="Upload your MP3/WAV voiceover and instantly generate unique 720p/1080p Reels, Shorts & YouTube videos with auto SRT, ChatGPT prompts, music & moving watermark.">
   <link rel="canonical" href="https://studio.textrofy.info/">
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
@@ -15,269 +15,188 @@
   <main class="container">
     <div data-ad-slot="headerBanner" class="ad-slot"></div>
 
-    <section class="hero-banner">
-      <h1 data-i18n="hero_title">Create Pro <span>Quiz, Promo & Story Videos</span> in Minutes</h1>
-      <p data-i18n="hero_sub">Two creation modes: Quick Builder or AI Smart Scene Director. Exact audio-locked sync, 3D motion visuals, ChatGPT scene prompts, moving ghost watermark & 720p/1080p export.</p>
-      <div class="guide-bar">
-        <a class="guide-pill" href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener" data-i18n="g_voice">🎙️ Free AI Voice (AI Studio)</a>
-        <a class="guide-pill" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Get Free Gemini API Key</a>
-        <a class="guide-pill" href="https://studio.youtube.com/" target="_blank" rel="noopener" data-i18n="g_bgm">🎵 Free Music</a>
-        <a class="guide-pill" href="guides.html" data-i18n="g_guide">📖 Creator Guides</a>
+    <!-- STEP 1: JUST 2 CLEAN MODE BUTTONS -->
+    <section class="card-3d">
+      <div class="card-head">
+        <div class="icon-box ic-gold">✨</div>
+        <div><h2>Textrofy Studio</h2><p>Sirf mode chuno aur apna MP3/WAV daalo — baaki sab automatic!</p></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" id="modeNormalBtn">
+          <div class="m-title">🎬 <span data-i18n="m_norm_t">Normal Mode</span></div>
+          <div class="m-desc" data-i18n="m_norm_d">Just upload MP3/WAV. Auto fresh unique visuals every time!</div>
+        </button>
+        <button type="button" class="mode-card" id="modeAiBtn">
+          <div class="m-title">⚡ <span data-i18n="m_ai_t">AI Pro Mode</span></div>
+          <div class="m-desc" data-i18n="m_ai_d">Auto SRT + smart scenes + ChatGPT photo prompts via your API key.</div>
+        </button>
+      </div>
+
+      <div class="guide-bar" style="margin-top:12px;margin-bottom:0;">
+        <a class="guide-pill" href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener">🎙️ Free AI Voice</a>
+        <a class="guide-pill" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Free Gemini Key</a>
+        <a class="guide-pill" href="https://studio.youtube.com/" target="_blank" rel="noopener">🎵 Free Music</a>
       </div>
     </section>
 
     <div data-ad-slot="aboveStudio" class="ad-slot"></div>
 
-    <section class="studio-grid">
-      <!-- LEFT CONTROLS -->
-      <div class="card-3d">
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="tabQuick">⚡ 1. Quick Build</button>
-          <button type="button" class="tab-btn" data-tab="tabDirector">🎬 2. Scene Editor</button>
-          <button type="button" class="tab-btn" data-tab="tabAudio">🎙️ 3. Audio & SRT</button>
-          <button type="button" class="tab-btn" data-tab="tabSettings">⚙️ 4. Export & AI Key</button>
+    <!-- STEP 2: SIMPLE UPLOAD CARD (JUST MP3/WAV!) -->
+    <section class="card-3d">
+      <div class="card-head">
+        <div class="icon-box ic-orange">🎙️</div>
+        <div><h2>Upload Voiceover</h2><p>MP3 ya WAV file chuno (sirf itna hi kaafi hai!)</p></div>
+      </div>
+
+      <input type="file" id="voiceInput" accept="audio/*">
+      <div id="voiceInfo" class="hint">No audio selected yet.</div>
+
+      <!-- AUTO SRT PROGRESS BAR (0% -> 100%) -->
+      <div class="btn-row">
+        <button type="button" class="btn-gold" id="genSrtBtn">⚡ Generate SRT & Scenes</button>
+        <button type="button" class="btn-soft" id="shuffleBtn">🎲 New Fresh Look</button>
+      </div>
+
+      <div class="prog-wrap" id="srtProgWrap">
+        <div class="prog-track"><div class="prog-fill" id="srtProgBar"></div></div>
+        <div class="prog-lbl"><span id="srtProgTxt">Generating...</span><span id="srtProgPct">0%</span></div>
+      </div>
+
+      <!-- ALL OTHER INPUTS HIDDEN CLEANLY IN OPTIONAL DRAWER -->
+      <details class="opt-box">
+        <summary>Optional: Music, Logo, SRT, Title & Watermark</summary>
+        <div class="two-col">
+          <div><label>Background Music (MP3/WAV)</label><input type="file" id="bgmInput" accept="audio/*"></div>
+          <div><label>Music Volume (<span id="bVolLbl">14</span>%)</label><input type="range" id="bgmVol" min="0" max="50" value="14" oninput="bVolLbl.textContent=this.value"></div>
         </div>
-
-        <!-- TAB 1: QUICK BUILDER (OPTION 1 — NO FORCED DUMMY DATA) -->
-        <div id="tabQuick" class="form-section active">
-          <div class="inline-helper">
-            <span style="font-size:12.5px;color:var(--muted);">Apni details bharo — jo khali chhodoge woh skip ho jaayega.</span>
-            <button type="button" class="mini-btn" id="sampleBtn">✨ Load Demo Example</button>
-          </div>
-
-          <div class="two-col">
-            <div>
-              <label>Video Style</label>
-              <select id="quickMode">
-                <option value="quiz">🎯 Quiz & Trivia (Timer + Reveal)</option>
-                <option value="promo">🚀 Promo / Product / Brand</option>
-                <option value="story">📖 Story / Facts / News</option>
-                <option value="podcast">🎙️ Podcast / Music Visualizer</option>
-              </select>
-            </div>
-            <div>
-              <label>Brand / Channel Name</label>
-              <input type="text" id="brandTitle" placeholder="e.g. Textrofy Studio">
-            </div>
-          </div>
-
-          <div class="two-col">
-            <div>
-              <label>Brand Logo (Optional)</label>
-              <input type="file" id="logoInput" accept="image/*">
-            </div>
-            <div>
-              <label>Opening Hook Title</label>
-              <input type="text" id="hookText" placeholder="e.g. 99% People Miss This!">
-            </div>
-          </div>
-
-          <label>Main Question / Headline / Topic</label>
-          <textarea id="qText" rows="2" placeholder="Write your main question, message, or story topic..."></textarea>
-
-          <div class="two-col">
-            <div><label>Option A / Point 1</label><input type="text" id="optA" placeholder="Optional"></div>
-            <div><label>Option B / Point 2</label><input type="text" id="optB" placeholder="Optional"></div>
-            <div><label>Option C / Point 3</label><input type="text" id="optC" placeholder="Optional"></div>
-            <div><label>Option D / Point 4</label><input type="text" id="optD" placeholder="Optional"></div>
-          </div>
-
-          <div class="two-col">
-            <div>
-              <label>Correct Answer (Quiz Style)</label>
-              <select id="ansOpt"><option value="">None</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
-            </div>
-            <div>
-              <label>Closing CTA Text</label>
-              <input type="text" id="ctaText" placeholder="e.g. Link in Bio & Pinned Comment!">
-            </div>
-          </div>
-
-          <button type="button" class="btn-play" id="buildQuickBtn" style="width:100%;margin-top:14px;">⚡ Build Scenes into Timeline</button>
+        <div class="two-col">
+          <div><label>Channel / Brand Logo</label><input type="file" id="logoInput" accept="image/*"></div>
+          <div><label>Brand Name (Top badge)</label><input type="text" id="brandTitle" placeholder="Optional e.g. Textrofy"></div>
         </div>
-
-        <!-- TAB 2: AI SMART SCENE DIRECTOR (OPTION 2) -->
-        <div id="tabDirector" class="form-section">
-          <div class="info-note">
-            Har scene ko alag se edit karo, exact timing set karo, apni photo lagao (auto 3D Zoom/Pan), aur har scene ka ready <strong>ChatGPT Image Prompt</strong> copy karo!
-          </div>
-          <div class="btn-row" style="margin-top:8px;margin-bottom:12px;">
-            <button type="button" class="btn-primary" id="aiGenerateBtn">🤖 Auto-Generate Scenes (Audio / SRT)</button>
-            <button type="button" class="btn-play" id="addSceneBtn">+ Add Scene</button>
-          </div>
-          <div id="sceneList"></div>
+        <div class="two-col">
+          <div><label>Moving Ghost Watermark</label><input type="text" id="wmText" placeholder="e.g. @YourHandle"></div>
+          <div><label>Video Headline (Optional)</label><input type="text" id="headlineInput" placeholder="Leave blank for auto"></div>
         </div>
+        <label>Custom SRT File (Optional)</label>
+        <input type="file" id="srtInput" accept=".srt,.txt">
+        <textarea id="srtText" rows="3" placeholder="Auto-generated SRT will appear here..." style="margin-top:8px;"></textarea>
+      </details>
+    </section>
 
-        <!-- TAB 3: AUDIO & SRT -->
-        <div id="tabAudio" class="form-section">
-          <div class="two-col">
-            <div>
-              <label>Voiceover Audio (.mp3 / .wav)</label>
-              <input type="file" id="voiceInput" accept="audio/*">
-              <label>Voice Volume (<span id="vVolLbl">100</span>%)</label>
-              <input type="range" id="voiceVol" min="0" max="150" value="100" oninput="vVolLbl.textContent=this.value">
-            </div>
-            <div>
-              <label>Background Music (.mp3 / .wav)</label>
-              <input type="file" id="bgmInput" accept="audio/*">
-              <label>BGM Volume (<span id="bVolLbl">14</span>%)</label>
-              <input type="range" id="bgmVol" min="0" max="60" value="14" oninput="bVolLbl.textContent=this.value">
-            </div>
-          </div>
+    <!-- STEP 3: AI SCENES & CHATGPT PROMPTS (AUTO-SHOWN IN AI MODE OR WHEN SCENES EXIST) -->
+    <section class="card-3d" id="aiScenesCard" style="display:none;">
+      <div class="card-head">
+        <div class="icon-box ic-pink">🤖</div>
+        <div><h2>Smart Scenes & Prompts</h2><p>Har scene ka ready ChatGPT photo prompt copy karo aur optional photo lagao!</p></div>
+      </div>
+      <div id="sceneList"></div>
+      <button type="button" class="btn-soft" id="addSceneBtn" style="width:100%;">+ Add Extra Scene</button>
+    </section>
 
-          <div class="two-col" style="margin-top:8px;">
-            <label><input type="checkbox" id="sfxToggle" checked> Studio SFX (Whoosh, Tick, Ding)</label>
-            <label><input type="checkbox" id="waveToggle" checked> Live Neon Audio Visualizer</label>
-          </div>
+    <!-- STEP 4: QUALITY, PREVIEW, CREATE & DOWNLOAD -->
+    <section class="card-3d">
+      <div class="card-head">
+        <div class="icon-box ic-green">🎥</div>
+        <div><h2>Preview & Download</h2><p>Har render mein naya dynamic animation + 0% voice lag!</p></div>
+      </div>
 
-          <div class="inline-helper" style="margin-top:10px;">
-            <label style="margin:0;">SRT Subtitles (.srt ya text)</label>
-            <button type="button" class="mini-btn" id="autoSrtBtn">⚡ Auto-Split Script to SRT</button>
-          </div>
-          <input type="file" id="srtInput" accept=".srt,.txt" style="margin:6px 0;">
-          <textarea id="srtText" rows="5" placeholder="Paste .srt subtitles OR plain script text and click Auto-Split..."></textarea>
-
-          <div class="two-col">
-            <div><label><input type="checkbox" id="showSub" checked> Show Subtitles on Video</label></div>
-            <div>
-              <label>Subtitle Position</label>
-              <select id="subPos"><option value="bottom">Bottom Safe Zone</option><option value="mid">Lower Middle</option><option value="top">Upper Zone</option></select>
-            </div>
-          </div>
-          <label>Manual Duration (agar voiceover upload nahi kiya, seconds)</label>
-          <input type="number" id="durationSec" value="20" min="5" max="300">
+      <div class="two-col" style="margin-bottom:12px;">
+        <div>
+          <label style="margin-top:0;">Quality</label>
+          <select id="resQuality">
+            <option value="720" selected>720p HD (Fast on Phone)</option>
+            <option value="1080">1080p Full HD</option>
+            <option value="480">480p Lite</option>
+          </select>
         </div>
-
-        <!-- TAB 4: EXPORT, THEME, WATERMARK & OPTIONAL LOCAL AI API KEY -->
-        <div id="tabSettings" class="form-section">
-          <div class="two-col">
-            <div>
-              <label>Export Quality (Resolution)</label>
-              <select id="resQuality">
-                <option value="720" selected>720p HD (Fast & Smooth on Mobile)</option>
-                <option value="1080">1080p Full HD (Best Quality)</option>
-                <option value="480">480p Lite (Super Fast)</option>
-              </select>
-            </div>
-            <div>
-              <label>Aspect Ratio</label>
-              <select id="aspectRatio">
-                <option value="9:16">9:16 Vertical (Reels / Shorts)</option>
-                <option value="16:9">16:9 Landscape (YouTube)</option>
-                <option value="1:1">1:1 Square (Instagram / X)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="two-col">
-            <div>
-              <label>3D Motion Studio Theme</label>
-              <select id="videoTheme">
-                <option value="cosmic">🌌 Cosmic Purple & Gold</option>
-                <option value="cyber">⚡ Cyber Neon Cyan & Pink</option>
-                <option value="luxury">👑 Royal Obsidian Gold</option>
-                <option value="emerald">💎 Emerald Action Grid</option>
-                <option value="clean">☀️ Minimal Studio Light</option>
-              </select>
-            </div>
-            <div>
-              <label>Moving Ghost Watermark (Blank = Off)</label>
-              <input type="text" id="wmText" placeholder="e.g. @YourChannel">
-            </div>
-          </div>
-          <label>Watermark Subtlety (<span id="wmOpLbl">12</span>% Opacity)</label>
-          <input type="range" id="wmOpacity" min="5" max="35" value="12" oninput="wmOpLbl.textContent=this.value">
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
-          <h3 style="margin:0 0 6px;font-size:15px;color:var(--accent);">🔑 Optional Free AI API Key (Saved Only in Your Browser)</h3>
-          <p class="info-note">Aapki API key sirf aapke device ke <code>localStorage</code> mein save hoti hai. Google AI Studio (Gemini) key se MP3 se real SRT + Scene Breakdown + ChatGPT Image Prompts auto banenge. Bina key ke bhi Offline Mode chalega.</p>
-
-          <div class="two-col">
-            <div>
-              <label>AI Provider</label>
-              <select id="apiProvider">
-                <option value="none">Offline Smart Mode (No API Needed)</option>
-                <option value="gemini">Google AI Studio (Gemini API)</option>
-                <option value="openrouter">OpenRouter (Free/Custom Models)</option>
-              </select>
-            </div>
-            <div>
-              <label>Preset Model</label>
-              <select id="apiModelSelect">
-                <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
-                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                <option value="google/gemini-2.0-flash-exp:free">OpenRouter: gemini-2.0-flash-exp:free</option>
-                <option value="meta-llama/llama-3.3-70b-instruct:free">OpenRouter: llama-3.3-70b:free</option>
-              </select>
-            </div>
-          </div>
-          <div class="two-col">
-            <div>
-              <label>Custom Model ID (Optional — overrides preset)</label>
-              <input type="text" id="apiCustomModel" placeholder="e.g. gemini-2.5-flash">
-            </div>
-            <div>
-              <label>API Key</label>
-              <input type="text" id="apiKeyInput" placeholder="Paste your API key here..." style="font-family:monospace;">
-            </div>
-          </div>
-          <div class="btn-row" style="margin-top:10px;">
-            <button type="button" class="mini-btn" id="saveApiBtn">💾 Save Locally</button>
-            <button type="button" class="mini-btn" id="testApiBtn">🔌 Test Connection</button>
-            <button type="button" class="mini-btn danger" id="clearApiBtn">🗑 Clear Key</button>
-          </div>
-          <div id="apiStatus" style="font-size:12.5px;margin-top:8px;color:var(--accent2);"></div>
+        <div>
+          <label style="margin-top:0;">Size</label>
+          <select id="aspectRatio">
+            <option value="9:16">9:16 Reels / Shorts</option>
+            <option value="16:9">16:9 YouTube</option>
+            <option value="1:1">1:1 Square</option>
+          </select>
         </div>
       </div>
 
-      <!-- RIGHT: PREVIEW & EXPORT -->
-      <div class="card-3d preview-sticky">
-        <div class="canvas-box">
-          <canvas id="cv" width="720" height="1280"></canvas>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-play" id="playBtn">▶ Preview</button>
-          <button type="button" class="btn-primary" id="recBtn">🎬 Render Video</button>
-          <button type="button" class="btn-stop" id="stopBtn" disabled>⏹ Stop</button>
-        </div>
-        <div class="status-bar" id="statusMsg">Ready! Tab 1 mein apni details bharo ya Tab 3 mein Audio/SRT daal kar Auto-Generate dabao.</div>
+      <div class="canvas-shell"><canvas id="cv" width="720" height="1280"></canvas></div>
 
-        <!-- GUARANTEED VISIBLE DOWNLOAD BOX -->
-        <div id="exportBox" class="export-box">
-          <video id="outPreview" controls playsinline></video>
-          <a id="dlLink" class="dl-anchor" href="#" download="textrofy-video.mp4">⬇ Download Video Now</a>
-          <div id="exportMeta" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
-        </div>
-
-        <div data-ad-slot="belowPreview" class="ad-slot"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-soft" id="playBtn">▶ Preview</button>
+        <div class="halo-wrap halo-full"><button type="button" class="btn-orange" id="renderBtn">🚀 Create & Download Video</button></div>
+        <button type="button" class="btn-red" id="stopBtn" disabled style="flex:0 0 auto;">⏹</button>
       </div>
+
+      <div class="prog-wrap" id="renderProgWrap">
+        <div class="prog-track"><div class="prog-fill" id="renderProgBar"></div></div>
+        <div class="prog-lbl"><span id="renderProgTxt">Rendering...</span><span id="renderProgPct">0%</span></div>
+      </div>
+      <div id="statusMsg" class="hint" style="margin-top:8px;font-weight:700;"></div>
+
+      <!-- GUARANTEED VISIBLE VIDEO PLAYER + DOWNLOAD BUTTON -->
+      <div id="exportBox" class="export-box">
+        <video id="outPreview" controls playsinline></video>
+        <a id="dlLink" class="btn-gold dl-btn" href="#" download="textrofy-video.mp4">⬇ Download Video Now</a>
+        <div id="exportMeta" class="hint"></div>
+      </div>
+
+      <div data-ad-slot="belowPreview" class="ad-slot"></div>
     </section>
 
     <div data-sponsor-slot class="sponsor-grid"></div>
     <div data-ad-slot="inArticle" class="ad-slot"></div>
 
-    <!-- ORIGINAL SEO CONTENT (FOR ADSENSE APPROVAL) -->
-    <section class="content-section card-3d">
-      <h2 data-i18n="seo_title" style="margin-top:0;">Why Creators Use Textrofy Studio</h2>
+    <!-- SEO & ADSENSE VALUE SECTION -->
+    <section class="card-3d">
+      <h2 data-i18n="seo_t" style="margin-top:0;">Why Creators Love Textrofy Studio</h2>
       <div data-lang-block="en">
-        <p><strong>Textrofy Studio</strong> (<code>studio.textrofy.info</code>), created by <strong>Jeetu Maurya</strong>, is a free dual-mode browser video studio for creators, quiz publishers, educators, and marketers. Build crisp 480p, 720p HD, or 1080p Full HD videos in 9:16, 16:9, or 1:1 formats with audio-clock precision sync, dynamic 3D motion graphics, moving ghost watermarks, and optional Gemini/OpenRouter AI scene generation stored privately on your own device.</p>
-        <div class="content-grid">
-          <div class="card-3d"><h3>⚡ Audio-Clock Exact Sync</h3><p>Frames lock directly to your Web Audio hardware clock so voiceovers and background music play cleanly without drift or stuttering.</p></div>
-          <div class="card-3d"><h3>🤖 Smart Scene Prompts</h3><p>Turn any MP3 voiceover or SRT into editable scene cards with tailored AI image prompts you can generate and drop right into each scene.</p></div>
-          <div class="card-3d"><h3>🔒 100% Browser Privacy</h3><p>Media rendering and optional API keys stay strictly in your own browser storage — nothing is saved on our servers.</p></div>
-        </div>
-        <h3 style="margin-top:20px;">Frequently Asked Questions</h3>
-        <div class="faq-item"><h3>Which export quality should I choose?</h3><p>Use <strong>720p HD</strong> for fast, smooth rendering on mobile phones and <strong>1080p Full HD</strong> on Wi-Fi or desktop computers.</p></div>
-        <div class="faq-item"><h3>Is an API key required?</h3><p>No. Offline Smart Mode works completely free without any key. Adding your own Gemini key unlocks automatic MP3-to-SRT transcription and AI scene planning.</p></div>
-        <div class="faq-item"><h3>Are exported videos safe to monetize?</h3><p>Yes, when paired with original scripts, copyright-safe visuals, and royalty-free music. Read our <a href="guides.html">Creator Guides</a>.</p></div>
+        <p><strong>Textrofy Studio</strong> (<code>studio.textrofy.info</code>), built by <strong>Jeetu Maurya</strong>, lets anyone convert a voiceover MP3/WAV into a fresh, unique animated Reel, YouTube Short, or promo video right in the browser — with zero watermarks and complete privacy.</p>
+        <div class="faq-item"><h3>Do I need an API key?</h3><p>No! Normal Mode works completely free without any key and creates fresh beat-reactive motion designs every time. AI Pro Mode uses your own free Gemini or OpenRouter key (saved locally) to transcribe exact MP3 subtitles and create tailored image prompts.</p></div>
+        <div class="faq-item"><h3>Are exported videos safe to monetize?</h3><p>Yes, when you use original scripts, royalty-free music, and copyright-safe images. Check our <a href="guides.html">Creator Guides</a>.</p></div>
       </div>
       <div data-lang-block="hi" style="display:none;">
-        <p><strong>Textrofy Studio</strong> (<code>studio.textrofy.info</code>), जिसे <strong>Jeetu Maurya</strong> ने बनाया है, एक फ्री डुअल-मोड ऑनलाइन वीडियो स्टूडियो है। इसमें 480p, 720p HD और 1080p Full HD में बिना वॉटरमार्क के 9:16, 16:9 और 1:1 वीडियो एक्सपोर्ट किए जा सकते हैं — और आपकी फाइलें व API की पूरी तरह आपके अपने ब्राउज़र में सुरक्षित रहती हैं।</p>
+        <p><strong>Textrofy Studio</strong> (<code>studio.textrofy.info</code>), जिसे <strong>Jeetu Maurya</strong> ने बनाया है, एक आसान 2-मोड ब्राउज़र वीडियो स्टूडियो है। सिर्फ MP3/WAV अपलोड करें और बिना वॉटरमार्क के 720p या 1080p HD वीडियो बनाएं।</p>
+        <div class="faq-item"><h3>क्या API Key जरूरी है?</h3><p>नहीं! नॉर्मल मोड बिना की के फ्री चलता है। AI प्रो मोड में अपनी फ्री Gemini API Key डालकर MP3 से असली SRT और ChatGPT इमेज प्रॉम्प्ट्स तुरंत बना सकते हैं।</p></div>
       </div>
     </section>
 
     <div data-ad-slot="footerBanner" class="ad-slot"></div>
   </main>
+
+  <!-- SETTINGS MODAL (LOCAL API KEY + MODEL) -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="card-3d modal-card">
+      <div class="card-head">
+        <div class="icon-box ic-blue">🔑</div>
+        <div style="flex:1;"><h2>AI API Settings</h2><p>Saved only in your browser's localStorage!</p></div>
+        <button type="button" class="btn-soft" id="closeSettingsBtn">✕</button>
+      </div>
+      <label>AI Provider</label>
+      <select id="apiProvider">
+        <option value="gemini">Google AI Studio (Gemini — Best for MP3→SRT)</option>
+        <option value="openrouter">OpenRouter (Free / Custom Text Models)</option>
+        <option value="none">None (Offline Only)</option>
+      </select>
+      <label>Model Preset</label>
+      <select id="apiModelSelect">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        <option value="google/gemini-2.0-flash-exp:free">OpenRouter: gemini-2.0-flash-exp:free</option>
+        <option value="meta-llama/llama-3.3-70b-instruct:free">OpenRouter: llama-3.3-70b:free</option>
+      </select>
+      <label>Custom Model ID (Optional)</label>
+      <input type="text" id="apiCustomModel" placeholder="e.g. gemini-2.5-flash">
+      <label>API Key</label>
+      <input type="text" id="apiKeyInput" placeholder="Paste key here..." style="font-family:monospace;">
+      <div class="btn-row">
+        <button type="button" class="btn-gold" id="saveApiBtn">💾 Save</button>
+        <button type="button" class="btn-soft" id="testApiBtn">🔌 Test</button>
+        <button type="button" class="btn-red" id="clearApiBtn" style="flex:0 0 auto;">Clear</button>
+      </div>
+      <div id="apiStatus" class="hint" style="margin-top:8px;font-weight:800;color:var(--green);"></div>
+    </div>
+  </div>
 
   <footer id="siteFooter"></footer>
   <script src="i18n.js"></script>
