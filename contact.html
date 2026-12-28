@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact Us — Textrofy Studio</title>
+  <meta name="description" content="Contact Textrofy Studio via textrofysupport@gmail.com, +91-9235207462, or at Pasura Belwa, Post Marsanda, Laharpur, Dist. Sitapur, Uttar Pradesh, 261136, India." />
+  <meta name="theme-color" content="#eef4f8" />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a href="./index.html" class="brand" aria-label="Textrofy Studio Home">
+        <img src="./assets/images/favicon.svg" alt="" width="32" height="32" class="brand__mark" />
+        <span>Textrofy Studio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="./index.html#apps" class="nav-link">Apps</a>
+        <a href="./index.html#pricing" class="nav-link">Pricing</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./contact.html" class="nav-link" aria-current="page">Contact</a>
+        <div class="nav-dropdown" id="policies-dropdown" data-open="false">
+          <button type="button" id="policies-trigger" class="nav-link nav-dropdown__trigger" aria-expanded="false" aria-controls="policies-menu">
+            Policies
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="nav-dropdown__menu" id="policies-menu" role="menu">
+            <a href="./privacy.html" role="menuitem">Privacy Policy</a>
+            <a href="./terms.html" role="menuitem">Terms &amp; Conditions</a>
+            <a href="./refund.html" role="menuitem">Refund &amp; Cancellation</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a href="./index.html#pricing" class="btn btn--primary btn--sm header-cta">View Plans</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-hidden="true" aria-label="Mobile navigation">
+    <div class="mobile-nav__group">
+      <a href="./index.html">Home</a>
+      <a href="./index.html#apps">Utility Apps</a>
+      <a href="./index.html#pricing">28-Day Plans</a>
+      <a href="./about.html">About Us</a>
+      <a href="./contact.html" aria-current="page">Contact Us</a>
+    </div>
+    <div class="mobile-nav__divider"></div>
+    <p class="mobile-nav__label">Policies</p>
+    <div class="mobile-nav__group">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms &amp; Conditions</a>
+      <a href="./refund.html">Refund &amp; Cancellation Policy</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__panel glass-panel">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Contact Us</span>
+          </nav>
+          <h1 class="page-hero__title">Contact Textrofy Studio</h1>
+          <p class="page-hero__lead">
+            Reach out for app information, 28-day plan access requests, or technical support. We communicate directly via email and phone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 64px;">
+      <div class="contact-grid">
+        <div class="contact-item glass-panel">
+          <span class="contact-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9" />
+              <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="contact-item__label">Support Email</span>
+          <span class="contact-item__value">textrofysupport@gmail.com</span>
+          <span class="contact-item__hint">Primary channel for access requests and technical issue reviews.</span>
+          <div class="contact-item__actions">
+            <a href="mailto:textrofysupport@gmail.com" class="btn btn--primary btn--sm">Write Email</a>
+            <button type="button" class="btn btn--glass btn--sm" data-copy-email="textrofysupport@gmail.com" data-feedback-target="contact-copy-feedback">Copy</button>
+          </div>
+          <span id="contact-copy-feedback" class="copy-feedback" aria-live="polite"></span>
+        </div>
+
+        <div class="contact-item glass-panel">
+          <span class="contact-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.19a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="contact-item__label">Phone</span>
+          <span class="contact-item__value">+91-9235207462</span>
+          <span class="contact-item__hint">Support line available on standard working days (IST).</span>
+          <div class="contact-item__actions">
+            <a href="tel:+919235207462" class="btn btn--glass btn--sm">Call Now</a>
+          </div>
+        </div>
+
+        <div class="contact-item glass-panel">
+          <span class="contact-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.9" />
+            </svg>
+          </span>
+          <span class="contact-item__label">Address</span>
+          <span class="contact-item__value">Pasura Belwa, Post Marsanda, Laharpur, Dist. Sitapur, Uttar Pradesh, 261136, India</span>
+          <span class="contact-item__hint">Textrofy Studio operating address.</span>
+        </div>
+      </div>
+
+      <div class="prose-layout" style="padding-bottom: 0;">
+        <article class="prose-card glass-panel prose">
+          <h2>Sending a support or access request</h2>
+          <p>
+            This static site does not use a backend contact form or database. Selecting <strong>Write Email</strong> opens your email client addressed to Textrofy Studio. Including these details helps us assist you faster:
+          </p>
+          <ul>
+            <li>The app or plan name (Basic ₹29, Pro ₹49, or Studio Pass ₹99).</li>
+            <li>Device type and OS version (when reporting a technical issue).</li>
+            <li>A concise description of your question or issue.</li>
+          </ul>
+          <div class="callout">
+            <p>
+              <strong>Technical issue review window:</strong> Reported technical problems affecting digital access are reviewed within <strong>5–7 working days</strong>. See our <a href="./refund.html">Refund &amp; Cancellation Policy</a> for full details.
+            </p>
+          </div>
+        </article>
+
+        <aside class="policy-sidebar glass-panel glass-panel--subtle" aria-label="Studio pages">
+          <p class="policy-sidebar__title">Studio &amp; Policies</p>
+          <nav class="policy-sidebar__nav">
+            <a href="./about.html">About Us</a>
+            <a href="./contact.html" aria-current="page">Contact Us</a>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms &amp; Conditions</a>
+            <a href="./refund.html">Refund &amp; Cancellation</a>
+          </nav>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__panel glass-panel">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="./index.html" class="brand">
+              <img src="./assets/images/favicon.svg" alt="" width="30" height="30" class="brand__mark" />
+              <span>Textrofy Studio</span>
+            </a>
+            <p>Lightweight, offline-ready productivity and utility mobile apps. Pasura Belwa, Post Marsanda, Laharpur, Dist. Sitapur, Uttar Pradesh, 261136, India.</p>
+          </div>
+          <div>
+            <h3 class="footer-col__title">Navigation</h3>
+            <ul class="footer-col__list">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./index.html#apps">App Showcase</a></li>
+              <li><a href="./index.html#pricing">28-Day Pricing</a></li>
+              <li><a href="./about.html">About Us</a></li>
+              <li><a href="./contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-col__title">Policies</h3>
+            <ul class="footer-col__list">
+              <li><a href="./privacy.html">Privacy Policy</a></li>
+              <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="./refund.html">Refund &amp; Cancellation Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span data-current-year>2026</span> Textrofy Studio. All rights reserved.</span>
+          <span>textrofysupport@gmail.com · +91-9235207462</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
